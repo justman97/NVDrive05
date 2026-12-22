@@ -1,0 +1,10 @@
+0 surface 0 OK=1 x=134.247 m=11.7629 sec=1.7
+0 surface 1 OK=1 x=-29.196 m=15.2334 sec=2.225
+0 surface 2 OK=1 x=-164.554 m=21.6073 sec=3.16667
+0 surface 3 OK=1 x=-464.746 m=26.809 sec=3.925
+0 surface 4 OK=1 x=-397.468 m=55.6051 sec=8.24167
+2 surface 0 OK=1 x=133.682 m=12.3284 sec=1.78333
+2 surface 1 OK=1 x=-31.0475 m=17.0896 sec=2.475
+2 surface 2 OK=1 x=-165.825 m=22.8819 sec=3.34167
+2 surface 3 OK=1 x=-466.848 m=28.9192 sec=4.225
+2 surface 4 OK=1 x=-403.779 m=61.9315 sec=9.05

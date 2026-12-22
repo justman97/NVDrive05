@@ -1,0 +1,1 @@
+Synthetic frame intervals and 1200 steps with local edges OK, end -412.653 35.4503

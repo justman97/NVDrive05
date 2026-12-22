@@ -1,0 +1,19 @@
+Spawn 1   4s: 48.23 km/h
+Spawn 2   4s: 60.21 km/h
+Spawn 3   4s: 23.42 km/h
+Spawn 4   4s: 48.31 km/h
+Map, collision and mixed-axle surfaces OK
+Surface 0-60[s] | 40-0[m] | 60-0[m] | ABS off 60-0[m] | peak slip TCS on/off
+0    3.98    7.59    16.84    17.64    0.06/0.06
+1    4.18    9.78    21.88    24.54    0.09/0.15
+2    5.35    13.94    31.29    32.86    0.10/3.62
+3    8.98    17.18    38.67    41.53    0.11/4.84
+4    13.00    35.93    79.43    88.59    0.11/5.54
+Dry 0-100: 9.26 s, brake100 46.03 m, gear 4
+Snow scenario 0: peak sideslip 6.12 deg, at 4s 0.00 deg
+Snow scenario 1: peak sideslip 6.25 deg, at 4s 0.02 deg
+Snow scenario 2: peak sideslip 4.29 deg, at 4s 0.00 deg
+Steer, yaw, roll, FL,FR -0.08 -0.35 0.05 3421.44 8735.52
+Steer, yaw, roll, FL,FR 0.08 0.36 -0.05 8667.40 3268.42
+Joint peak at wheel 25.13 mm, body 5.91 mm
+60000 randomized ticks OK, standalone ms: 212.43

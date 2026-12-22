@@ -1,0 +1,9 @@
+   0 deg  max axial shift in cm  original 0.0000  corrected 0.0000
+  45 deg  max axial shift in cm  original 6.1294  corrected 0.0000
+  90 deg  max axial shift in cm  original 11.0113  corrected 0.0000
+ 120 deg  max axial shift in cm  original 13.2396  corrected 0.0000
+ 180 deg  max axial shift in cm  original 14.9509  corrected 0.0000
+ 270 deg  max axial shift in cm  original 11.0683  corrected 0.0000
+ 360 deg  max axial shift in cm  original 0.0000  corrected 0.0000
+ 408 deg  max axial shift in cm  original 6.5022  corrected 0.0000
+-408 deg  max axial shift in cm  original 6.5445  corrected 0.0000

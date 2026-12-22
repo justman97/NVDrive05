@@ -1,0 +1,16 @@
+60-0 on 0 pitch 1.705 front fraction 0.804 metres 16.841
+60-0 on 1 pitch 1.293 front fraction 0.750 metres 21.876
+60-0 on 2 pitch 1.009 front fraction 0.739 metres 31.287
+60-0 on 3 pitch 1.109 front fraction 0.803 metres 38.673
+60-0 on 4 pitch 0.375 front fraction 0.611 metres 79.433
+road 2 aids 0 peak 4.295 end 0.000 counter peak 4.407 counter end 0.001
+road 2 aids 3 peak 6.399 end 0.001 counter peak 6.432 counter end 0.018
+road 2 aids 1 peak 6.123 end 0.000 counter peak 6.254 counter end 0.019
+road 2 aids 2 peak 6.123 end 0.000 counter peak 6.254 counter end 0.019
+road 4 aids 0 peak 3.969 end 0.035 counter peak 3.934 counter end 0.235
+road 4 aids 3 peak 19.172 end 19.172 counter peak 6.975 counter end 0.327
+road 4 aids 1 peak 21.271 end 21.271 counter peak 9.061 counter end 0.338
+road 4 aids 2 peak 21.271 end 21.271 counter peak 9.061 counter end 0.338
+handbrake 3 peak sideslip 37.158 spin 0.099
+handbrake 1 peak sideslip 32.164 spin 0.383
+handbrake 2 peak sideslip 32.164 spin 0.383

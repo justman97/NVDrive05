@@ -1,0 +1,70 @@
+﻿Нижневартовск Драйв • UE 0.1 на основе 4.1
+
+Модели из архива Objaverse. Для игры изменены масштаб, ориентация, материалы и детализация сеток. Текстуры сжаты. Все восемь моделей распространяются по лицензии CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+LADA Priora VAZ-2170  /  4c67aa.glb
+EREMA_GEP (https://sketchfab.com/EREMA_GEP)
+https://sketchfab.com/3d-models/lada-priora-vaz-2170-4c67aa9408564f989460878c374dcb0f
+
+2011 Dacia (Renault) Duster  /  30bc2e.glb
+razor24 (https://sketchfab.com/razor24)
+https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476
+
+Low Poly Ford Focus  /  8c8be0.glb
+rxbxn (https://sketchfab.com/strelka)
+https://sketchfab.com/3d-models/low-poly-ford-focus-8c8be07c23c443cda84fb80381750b27
+
+Lada Samara  /  618faa.glb
+Broniev (https://sketchfab.com/Broniev.Maxim)
+https://sketchfab.com/3d-models/lada-samara-618faa96c84b41ccab437ae32e78e327
+
+UAZ 452 Buhanka  /  8b37ef.glb
+YouRun (https://sketchfab.com/YouRun)
+https://sketchfab.com/3d-models/uaz-452-buhanka-8b37ef5dde0d45bc8d0420ccbfeccfc3
+
+Low poly lada niva  /  b67df1.glb
+RitiWox (https://sketchfab.com/RitiWox)
+https://sketchfab.com/3d-models/low-poly-lada-niva-b67df18b55ab497ba30cdbd6be7dee19
+
+Renault Logan 2004  /  e4f946.glb
+Denis Petrushin (https://sketchfab.com/goooddenis)
+https://sketchfab.com/3d-models/renault-logan-2004-e4f9463f6e004b90bb977d12f6375b9c
+
+Mitsubishi Lancer Evolution (IX)  /  ff50f6.glb
+madizon (https://sketchfab.com/madizon)
+https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-ix-ff50f6f7ac164e44a153c479d525b01e
+
+TANK 300  /  MattDoesBlender
+https://sketchfab.com/3d-models/tank-300-3f9709ecd88b4cbdb9b3f69650d0357e
+CC BY 4.0  /  https://creativecommons.org/licenses/by/4.0/
+Игровая адаптация включает изменения геометрии, материалов, света,
+механики, приборной панели и регистрационных знаков.
+
+Геоданные © Участники OpenStreetMap, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Текстуры вывесок и приборов подготовлены из кадров и материалов 4.1. Код Three.js и файлы шрифтов в UE не включены.
+
+Звук двигателя 4.1
+В игре используются фрагменты записей Freesound. Выполнены монтаж,
+фильтрация, коррекция частоты и уровня, зацикливание, сведение.
+Запись Land Cruiser входит в слой движения. Запуск и холостой ход
+взяты у Land Rover V8, разгон и переходные режимы у двух других V8.
+Имена файлов для необязательной пересборки звукового банка указаны ниже.
+
+810717.mp3   geoffvt   land cruiser drive past
+https://freesound.org/people/geoffvt/sounds/810717/
+CC0 1.0   https://creativecommons.org/publicdomain/zero/1.0/
+
+772826.mp3   jerry.berumen   vehicle truck land rover v8 engin startup idle running
+https://freesound.org/people/jerry.berumen/sounds/772826/
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+
+425628.mp3   Soundholder   Jeep Grand Cherokee WJ 4.7 exterior wet asphalt passby accelerating full gas static mono 8040.wav
+https://freesound.org/people/Soundholder/sounds/425628/
+CC BY 3.0   https://creativecommons.org/licenses/by/3.0/
+
+651534.mp3   overmedium   v8 engine rev.wav
+https://freesound.org/people/overmedium/sounds/651534/
+CC0 1.0   https://creativecommons.org/publicdomain/zero/1.0/

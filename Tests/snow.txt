@@ -1,0 +1,11 @@
+1 second, 12 m/s, surface 0 total 0 tracks 0
+1 second, 12 m/s, surface 1 total 0 tracks 0
+1 second, 12 m/s, surface 4 total 0 tracks 0
+1 second, 12 m/s, surface 2 total 88 tracks 116
+1 second, 12 m/s, surface 3 total 480 tracks 116
+split, unloaded FL and dry FR, slide right 0 0 111 258
+5, preset 0, seconds in powder 8.95833, peak grains 200, peak drawn quads 642, outer cockpit frustum samples 1952, frames 287/660, final x -394.057
+5, preset 1, seconds in powder 8.95833, peak grains 420, peak drawn quads 1289, outer cockpit frustum samples 4117, frames 284/660, final x -394.057
+5, preset 2, seconds in powder 8.95833, peak grains 680, peak drawn quads 2020, outer cockpit frustum samples 6756, frames 297/660, final x -394.057
+15000 mixed snow steps, 5000 mesh passes OK
+All snow checks passed
