@@ -111,7 +111,7 @@ static void handling(){
     double sprung=0,wheel=0;
     for(int i=0;i<145;++i){
         joint.step(dt,0,0,false,{});
-        sprung=std::max(sprung,std::abs(joint.heave));wheel=std::max(wheel,joint.wheels[0].ground);
+        sprung=std::max(sprung,std::abs(joint.heave));wheel=std::max(wheel,joint.wheels[0].hub);
     }
     assert(sprung>.002&&sprung<wheel&&wheel>.021);
     std::cout<<"Joint peak at wheel "<<wheel*1000<<" mm, body "<<sprung*1000<<" mm\n";

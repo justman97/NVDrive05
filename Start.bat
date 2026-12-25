@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
-title NVDrive 0.5 - UE 5.6
+title NVDrive 0.6 - UE 5.6
 if not exist "Saved" mkdir "Saved"
 if not exist "NVDrive.uproject" goto missing
 set "PROJECT=%CD%\NVDrive.uproject"
@@ -21,7 +21,7 @@ if not exist "%UE%\Engine\Binaries\Win64\UnrealEditor.exe" goto noengine
 echo [1/3] Building the editor module. This may take a while...
 call "%UE%\Engine\Build\BatchFiles\Build.bat" NVDriveEditor Win64 Development -Project="%PROJECT%" -WaitMutex -NoHotReloadFromIDE -MaxParallelActions=3 >"Saved\Build.txt" 2>&1
 if errorlevel 1 goto builderror
-if not exist "Saved\assets05.ok" goto import
+if not exist "Saved\assets06.ok" goto import
 if not exist "Content\Drive\M_City.uasset" goto import
 if not exist "Content\Drive\M_Cut.uasset" goto import
 if not exist "Content\Drive\M_Glass.uasset" goto import
@@ -33,13 +33,13 @@ if not exist "Content\Drive\T_Spindrift.uasset" goto import
 if exist "Content\Drive\M_Spindrift.uasset" goto launch
 :import
 echo [2/3] Importing sounds, textures and materials...
-if exist "Saved\assets05.ok" del /q "Saved\assets05.ok"
+if exist "Saved\assets06.ok" del /q "Saved\assets06.ok"
 if exist "Saved\import_error.txt" del /q "Saved\import_error.txt"
 "%UE%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -run=pythonscript -script="%CD%\Import\prepare.py" -unattended -nop4 -nosplash -stdout -FullStdOutLogOutput -dx11 >"Saved\Import.txt" 2>&1
-if not exist "Saved\assets05.ok" goto asseterror
+if not exist "Saved\assets06.ok" goto asseterror
 :launch
 echo [3/3] Starting Lenina. The first shader build takes extra time.
-"%UE%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJECT%" /Engine/Maps/Entry?game=/Script/NVDrive.NVMode -game -highdpi -ForceRes -fullscreen -ResX=1920 -ResY=1080 -NoTextureStreaming -dx11 -nosplash -NoP4 -log
+"%UE%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJECT%" /Engine/Maps/Entry?game=/Script/NVDrive.NVMode -game -highdpi -ForceRes -fullscreen -ResX=1920 -ResY=1080 -dx11 -nosplash -NoP4 -log
 if errorlevel 1 goto gameerror
 popd
 exit /b 0

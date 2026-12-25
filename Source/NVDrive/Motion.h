@@ -52,12 +52,13 @@ inline double height(double x,double y,Surface s){
 }
 struct Wheel {
     double spin=0,omega=0,ground=0,dz=0,fz=0,slip=0,alpha=0,fx=0,fy=0;
+    double hub=0,hubSpeed=0,contactAngle=0;
     double pressure=1,traction=1,mu=.45;
     Surface surface=Surface::Packed;
 };
 struct Car {
     double x=-140,y=16,a=-.068,speed=0,slide=0,steer=0,rpm=820,load=0;
-    int gear=1,direction=1;
+    int gear=1,direction=1,previousGear=1;
     bool boundary=false,first=true,absActive=false,tcActive=false,escActive=false;
     int assists=0; // 0 all, 1 ABS only, 2 mechanical, 3 ABS + traction only
     int overrideRoad=-1; // repeatable brake and slalom tests
@@ -90,7 +91,7 @@ struct Car {
             const double xx=x+axle(i)*c-side(i)*s, yy=y+axle(i)*s+side(i)*c;
             w.surface=overrideRoad<0?sample(xx,yy,edges):static_cast<Surface>(overrideRoad);
             const double z=height(xx,yy,w.surface);
-            if(first){ w.ground=z; w.omega=speed/radius; w.mu=tire(w.surface).friction; }
+            if(first){ w.hub=w.ground=z; w.omega=speed/radius; w.mu=tire(w.surface).friction; }
             w.dz=std::clamp((z-w.ground)/dt,-1.3,1.3);
             w.ground=z;
             w.mu=smooth(w.mu,tire(w.surface).friction,dt,w.mu>tire(w.surface).friction?30.:10.);
@@ -124,15 +125,19 @@ struct Car {
         constexpr double finalDrive=3.91;
         const double wheelRPM=std::abs((wheels[0].omega+wheels[1].omega+wheels[2].omega+wheels[3].omega)*2.387324146);
         shiftTime=std::max(0.,shiftTime-dt);
-        if(direction<0||std::abs(speed)<.3)gear=1;
+        if(direction<0||std::abs(speed)<.3){gear=previousGear=1;shiftTime=0.;}
         else if(shiftTime==0.){
             double coupled=wheelRPM*ratios[gear-1]*finalDrive;
             int next=gear;
             if(gear<8&&wheelRPM<std::abs(speed)*31.+48.&&coupled>2240.+2580.*throttle)++next;
             else if(gear>1&&coupled<1100.+970.*throttle&&wheelRPM*ratios[gear-2]*finalDrive<4350.)--next;
-            if(next!=gear){gear=next;shiftTime=.29;}
+            if(next!=gear){previousGear=gear;gear=next;shiftTime=.29;}
         }
-        const double ratio=(direction>0?ratios[gear-1]:3.27)*finalDrive;
+        // Blend input shaft speed and wheel torque through the clutch handover.
+        const double t=sat(1.-shiftTime/.29);
+        const double blend=t*t*(3.-2.*t);
+        const double forwardRatio=ratios[previousGear-1]*(1.-blend)+ratios[gear-1]*blend;
+        const double ratio=(direction>0?forwardRatio:3.27)*finalDrive;
         const double clutch=1.-.73*std::sin(3.14159265*shiftTime/.29);
         const double freeRPM=820.+throttle*1210.;
         rpm=smooth(rpm,std::clamp(std::max(freeRPM,wheelRPM*ratio+throttle*115.),820.,6080.),dt,11.);
@@ -141,31 +146,36 @@ struct Car {
         double fSlip=.5*(std::abs(wheels[0].slip)+std::abs(wheels[1].slip));
         double rSlip=.5*(std::abs(wheels[2].slip)+std::abs(wheels[3].slip));
         frontShare=smooth(frontShare,.465+.065*sat((.65-tire(surface).friction)/.42)+std::clamp((rSlip-fSlip)*.37,-.10,.14),dt,8.);
-        double reduction=1.;
+        double reduction=0.;
         for(auto& w:wheels)reduction+=w.traction;
-        load=smooth(load,throttle*clutch*(reduction-1.)*.25,dt,13.);
+        load=smooth(load,throttle*clutch*reduction*.25,dt,13.);
         const double limiter=sat((5990.-rpm)/450.)*sat(((direction>0?43.:9.)-std::abs(speed))/1.8);
         return direction*throttle*torque*ratio*.826*clutch*limiter;
     }
     // Linear spring and asymmetric damper at each corner, progressive bump stops.
     void suspension(double dt){
+        constexpr double unsprung=56.;
         double lift=0,bank=0,nose=0;
         for(int i=0;i<4;i++){
             auto& w=wheels[i];
             double d=axle(i),b=side(i);
             double rest=mass*gravity*.5*(i<2?rear:front)/wheelbase;
-            double squeeze=w.ground-heave-d*pitch+b*roll;
-            double crc=w.dz-vz-d*pitchRate+b*rollRate;
-            double bar=(w.ground-wheels[i^1].ground+2.*b*roll)*(i<2?12600.:9100.);
+            double squeeze=w.hub-heave-d*pitch+b*roll;
+            double crc=w.hubSpeed-vz-d*pitchRate+b*rollRate;
+            double bar=(w.hub-wheels[i^1].hub+2.*b*roll)*(i<2?12600.:9100.);
             double spring=squeeze*(i<2?40500.:36200.)+crc*(crc>0?3350.:4350.)+bar;
             spring+=std::max(0.,squeeze-.085)*135000.;
             // The suspension links resist part of the pitch couple. The same
             // force reaches the contact patches instead of disappearing.
-            double link=-mass*cg*accel*(accel*direction<0?.44:.19)/(2.*wheelbase);
-            w.fz=std::clamp(rest+spring+(i<2?link:-link),0.,rest*3.4);
-            lift+=w.fz-rest; bank-=(w.fz-rest)*b; nose+=(w.fz-rest)*d;
+            double link=-mass*cg*accel*(accel*direction<0?.52:.19)/(2.*wheelbase);
+            // Deflections measured from loaded ride height. The tyre can push only.
+            const double transmitted=spring+(i<2?link:-link);
+            w.fz=std::max(0.,rest+245000.*(w.ground-w.hub)+680.*(w.dz-w.hubSpeed));
+            w.hubSpeed+=dt*(w.fz-rest-transmitted)/unsprung;
+            lift+=transmitted; bank-=transmitted*b; nose+=transmitted*d;
         }
-        vz+=dt*lift/mass;
+        for(auto& w:wheels)w.hub+=dt*w.hubSpeed;
+        vz+=dt*lift/(mass-4.*unsprung);
         rollRate+=dt*(bank-lateral*mass*cg-2900.*rollRate)/1150.;
         pitchRate+=dt*(nose+accel*mass*cg-13300.*pitchRate)/3820.;
         roll+=dt*rollRate; pitch+=dt*pitchRate; heave+=dt*vz;
@@ -175,7 +185,9 @@ struct Car {
         const double v=std::abs(speed);
         double totalTorque=engine(dt);
         double desired=speed*std::tan(steer)/(wheelbase+.0038*v*v);
-        double cap=tire(surface).friction*gravity/std::max(v,2.);
+        double available=0.;
+        for(const auto& w:wheels)available+=w.mu*w.fz;
+        double cap=available/(mass*std::max(v,2.));
         double error=std::clamp(desired,-cap,cap)-yaw+std::clamp(2.1*beta(),-.55,.55);
         double stability=(assists==0&&!hand&&speed>4.)?sat((std::abs(error)-.07)*3.2):0.;
         if(stability>.04)escActive=true;
@@ -193,7 +205,10 @@ struct Car {
             w.slip=(radius*w.omega-u)/denom;
             w.alpha=std::atan2(q,denom);
             double brakeSlip=-w.slip*(u<0?-1.:1.);
-            if(assists!=2&&brakeLevel>.05&&std::abs(u)>1.65&&brakeSlip>.14)
+            // Understeer: inside rear. Oversteer: outside front.
+            const bool under=desired*error>0.;
+            const double correction=b*error>0.&&((i>=2)==under)?stability*(under?1350.:1960.):0.;
+            if(assists!=2&&(brakeLevel>.05||correction>0.)&&std::abs(u)>1.65&&brakeSlip>.14)
                 w.pressure=std::max(.025,w.pressure-dt*42.);
             else w.pressure=std::min(1.,w.pressure+dt*6.3);
             if(w.pressure<.98)absActive=true;
@@ -204,8 +219,7 @@ struct Car {
             // Torque split plus limited coupling on each axle.
             double motor=totalTorque*(i<2?frontShare:1.-frontShare)*.5*w.traction;
             motor+=std::clamp((wheelSpeeds[i^1]-w.omega)*12.,-145.,145.);
-            double brake=brakeLevel*w.pressure*(i<2?2910.:1860.);
-            if(b*error>0.)brake+=stability*(i<2?1960.:160.);
+            double brake=w.pressure*(brakeLevel*(i<2?2910.:1860.)+correction);
             if(i>=2)brake+=3100.*parkingLever*parkingLever;
             // Reflected engine drag grows with wheel overspeed on lift-off.
             double overrun=std::max(0.,std::abs(w.omega)-std::abs(u)/radius);
@@ -213,7 +227,9 @@ struct Car {
             // Combined-slip tyre. Smooth falloff past the peak. No imposed yaw or lateral velocity.
             const double peak=w.mu*w.fz*std::clamp(1.+.085*(1.-w.fz/5500.),.82,1.1);
             const double winter=sat((.72-w.mu)/.55);
-            const double sx=11.4*w.slip,sy=-(i<2?8.5+3.*winter:10.4+5.6*winter)*w.alpha;
+            // Lateral deformation relaxes over rolling distance, including after a slide.
+            w.contactAngle=smooth(w.contactAngle,w.fz>0.?w.alpha:0.,dt,denom/(.20+.10*winter));
+            const double sx=11.4*w.slip,sy=-(i<2?8.5+3.*winter:10.4+5.6*winter)*w.contactAngle;
             const double demand=std::hypot(sx,sy);
             const double falloff=1.-(1.-road.sliding)*sat((demand-1.55)/3.);
             const double factor=peak*falloff*std::tanh(demand)/std::max(1.e-7,demand);

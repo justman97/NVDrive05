@@ -22,7 +22,7 @@ void ATankDriver::InitCabin(){
     RearMat->SetTextureParameterValue(TEXT("ColorMap"),RearTarget.Get());
     // Single wide capture. Each physical mirror has a separate UV crop.
     RearCapture=NewObject<USceneCaptureComponent2D>(this);
-    RearCapture->SetupAttachment(GetRootComponent());
+    RearCapture->SetupAttachment(Coach.Get());
     RearCapture->SetRelativeLocation(FVector(-192.,0.,156.));
     RearCapture->SetRelativeRotation(FRotator(-4.,180.,0.));
     RearCapture->TextureTarget=RearTarget.Get();
@@ -41,7 +41,7 @@ void ATankDriver::RefreshCabin(float Dt){
     if(!RearCapture||View!=1||Freeze)return;
     GaugeClock+=Dt;
     MirrorClock+=Dt;
-    if(GaugeClock>=1./24.){DrawCluster();GaugeClock=0;}
+    if(GaugeClock>=1./24.){DrawCluster();GaugeClock=std::fmod(GaugeClock,1./24.);}
     const double Hz=QualityMode==0?10.:QualityMode==1?16.:24.;
     if(MirrorClock>=1./Hz){
         RearCapture->MaxViewDistanceOverride=QualityMode==0?8000.f:QualityMode==1?14500.f:22000.f;
@@ -82,7 +82,8 @@ void ATankDriver::DrawCluster(){
         Label(TEXT("km/h"),624,194,1.52,Blue);
         Label(FString::Printf(TEXT("%s%d"),State.direction<0?TEXT("R"):TEXT("D"),State.gear),384,98,1.8,Blue);
         Label(FString::FromInt(FMath::RoundToInt(State.speedKmh())),384,168,4.3,White);
-        Label(TEXT("km/h"),384,217,1.50,White);
+        const TCHAR* Aid=State.absActive?TEXT("ABS"):State.escActive?TEXT("ESC"):State.tcActive?TEXT("TCS"):TEXT("km/h");
+        Label(Aid,384,217,1.50,State.absActive||State.escActive||State.tcActive?Orange:White);
         Label(State.assists==0?TEXT("4WD"):State.assists==3?TEXT("ESC OFF"):State.assists==1?TEXT("ABS ONLY"):TEXT("AIDS OFF"),384,253,1.65,
               State.assists==0?Blue:Orange);
     }

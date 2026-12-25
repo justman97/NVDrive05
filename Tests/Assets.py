@@ -64,6 +64,6 @@ for i in zones:
         print('Road',i,'mean roughness',round(rough,3))
 s=(root/'Start.bat').read_text('ascii')
 assert set(re.findall('goto (\\w+)',s))<=set(re.findall('^:(\\w+)',s,re.M))
-assert 'assets05.ok' in s and 'road02' not in s and '-ResX=1920 -ResY=1080' in s
+assert 'assets06.ok' in s and 'road02' not in s and '-ResX=1920 -ResY=1080' in s
 assert 'M_Spindrift.uasset' in s and 'T_Spindrift.uasset' in s
 print('Textures',len(images),'sound clips',len(waves),'map sections',sections,'references OK')

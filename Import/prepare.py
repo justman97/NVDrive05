@@ -34,6 +34,10 @@ def material(name,blend):
         return node(u.MaterialExpressionScalarParameter,-540,y,parameter_name=key,default_value=value)
     first={'M_Spindrift':'T_Spindrift','M_Sky':'T220','M_Halo':'T215','M_Windows':'T216',
            'M_Paint':'T211','M_VehicleGlass':'T212','M_Tyres':'T213','M_Contact':'T214'}
+    if name=="M_Paint" and all(hasattr(prop,key) for key in ("MP_CUSTOM_DATA_0","MP_CUSTOM_DATA_1")) and hasattr(u.MaterialShadingModel,"MSM_CLEAR_COAT"):
+        m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_CLEAR_COAT)
+        output(scalar('ClearCoat',.72,510),prop.MP_CUSTOM_DATA_0)
+        output(scalar('CoatRoughness',.18,630),prop.MP_CUSTOM_DATA_1)
     if name.startswith('M_Road'):first[name]='T20'+str(int(name[-1])+1)
     tex=node(u.MaterialExpressionTextureSampleParameter2D,-1080,-340,parameter_name='ColorMap',texture=load(first.get(name,'T999')))
     vertex=node(u.MaterialExpressionVertexColor,-1080,-600)
@@ -137,7 +141,7 @@ def run():
     lib.make_directory(dest)
     files=sorted(src.glob('*.png'))+sorted(src.glob('*.wav'))
     if len(files)!=149: raise RuntimeError('Unpack the complete archive')
-    initial=not (root/'Saved'/'assets05.ok').exists()
+    initial=not (root/'Saved'/'assets06.ok').exists()
     for f in files:
         refresh=initial and f.stem in ('T201','T202','T203','T204','T205')
         if refresh or not lib.does_asset_exist(dest+'/'+f.stem):
@@ -145,7 +149,11 @@ def run():
             for k,v in dict(filename=f.as_posix(),destination_path=dest,automated=True,save=True,replace_existing=refresh).items():
                 task.set_editor_property(k,v)
             tools.import_asset_tasks([task])
-        load(f.stem)
+        asset=load(f.stem)
+        # Procedural meshes have no baked streaming bounds for cockpit and road UVs.
+        if f.stem in ("T201","T202","T203","T204","T205","T211","T212","T213") or f.stem.startswith("Lane"):
+            asset.set_editor_property("never_stream",True)
+            lib.save_loaded_asset(asset,False)
     material('M_City',u.BlendMode.BLEND_OPAQUE)
     material('M_Cut',u.BlendMode.BLEND_MASKED)
     material('M_Glass',u.BlendMode.BLEND_TRANSLUCENT)
@@ -158,7 +166,7 @@ def run():
     material('M_Contact',u.BlendMode.BLEND_TRANSLUCENT)
     material('M_Halo',u.BlendMode.BLEND_ADDITIVE)
     material('M_Spindrift',u.BlendMode.BLEND_TRANSLUCENT)
-    (root/'Saved'/'assets05.ok').write_text('v5',encoding='ascii')
+    (root/'Saved'/'assets06.ok').write_text('v6',encoding='ascii')
 
 try: run()
 except Exception:

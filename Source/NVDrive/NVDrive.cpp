@@ -141,12 +141,14 @@ bool ATankDriver::BuildScene(){
             if((Id>=106&&Id<=108)||Id==127)Key=TEXT("M_Windows");
             if(Id==90||Id==74)Key=TEXT("M_Display");
             auto* Base=LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/Drive/%s.%s"),*Key,*Key));
-            if(Id==84) Alpha=.235f;
-            if(Id==91||Id==95||Id==99) Glow=.145f;
+            if(Id==84) Alpha=.155f;
+            if(Id==91||Id==95||Id==99) Glow=.025f;
             if(Id==83){Rough=.195f;Metal=.29f;}
             if(Id==97||Id==98||Id==207) Glow=1.05f;
             if(Id==90||Id==74)Glow=1.f;
-            if(Id==99)Rough=.55f;
+            if(Id==99){Rough=.48f;Metal=0.f;}
+            if(Id==91){Rough=.73f;Metal=0.f;}
+            if(Id==95||Id==103)Metal=0.f;
             if(Id==95)Rough=.67f;
             int32 Num=Texture<0?999:Texture;
             auto* Map=LoadObject<UTexture2D>(nullptr,*FString::Printf(TEXT("/Game/Drive/T%d.T%d"),Num,Num));
@@ -285,7 +287,7 @@ void ATankDriver::UpdateSound(){
     for(int32 I=0;I<12;I++)if(auto* Audio=Motors[I].Get()){
         int J=I/2;
         double A=J==L?1-Mix:J==L+1?Mix:0;
-        double Volume=Master*std::sqrt(A*(I%2?State.load:1-State.load));
+        double Volume=Master*(.78+.22*State.load)*(1.-.23*std::sin(3.14159265*State.shiftTime/.29))*std::sqrt(A*(I%2?State.load:1-State.load));
         Audio->SetPitchMultiplier(float(FMath::Clamp(State.rpm/R[J],.55,1.9)));
         Audio->SetVolumeMultiplier(float(std::max(.00012,Volume)));
         Audio->SetLowPassFilterEnabled(View==1);
@@ -386,7 +388,7 @@ void ATankDriver::Tick(float Dt){
         const FString FileStem=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir())/
             (TEXT("Drive_")+FDateTime::Now().ToString(TEXT("%Y%m%d_%H%M%S")));
         const FString Report=FString::Printf(
-            TEXT("NV05 width=%d height=%d scale=%d preset=%d aa=%d dusk=%d camera=%d snow=%d assists=%d frames=%d meanFPS=%.2f p99ms=%.3f peakMs=%.3f over20ms=%d"),
+            TEXT("NV06 width=%d height=%d scale=%d preset=%d aa=%d dusk=%d camera=%d snow=%d assists=%d frames=%d meanFPS=%.2f p99ms=%.3f peakMs=%.3f over20ms=%d"),
             ScreenW,ScreenH,RenderScale(),QualityMode,AAIndex,int32(Dusk),View,int32(SnowVisible),
             int32(State.assists),Stats.frames,Stats.meanFps,Stats.p99,Stats.peak,Stats.slow);
         UE_LOG(LogTemp,Display,TEXT("%s"),*Report);
@@ -402,7 +404,7 @@ void ATankDriver::Tick(float Dt){
         if(FrameDuration>=10.){
             int32 FrameW=0,FrameH=0;
             PC->GetViewportSize(FrameW,FrameH);
-            UE_LOG(LogTemp,Display,TEXT("NV05 dusk=%d fxQuads=%d viewport=%dx%d scale=%d preset=%d camera=%d meanFPS=%.2f framesOver20ms=%d/%d"),
+            UE_LOG(LogTemp,Display,TEXT("NV06 dusk=%d fxQuads=%d viewport=%dx%d scale=%d preset=%d camera=%d meanFPS=%.2f framesOver20ms=%d/%d"),
                 int32(Dusk),SnowDrawn,FrameW,FrameH,RenderScale(),QualityMode,View,FrameCount/FrameDuration,SlowCount,FrameCount);
             FrameDuration=0.;FrameCount=SlowCount=0;
         }
@@ -437,7 +439,7 @@ void ANVHUD::DrawHUD(){
             Driver->SnowVisible?TEXT("ON"):TEXT("OFF"),Driver->Dusk?TEXT("TWILIGHT"):TEXT("DAY")),Light,35,Y-61);
         constexpr const TCHAR* Modes[]={TEXT("FXAA"),TEXT("TAA"),TEXT("OFF"),TEXT("TSR")};
         constexpr const TCHAR* Presets[]={TEXT("ECO"),TEXT("BALANCED"),TEXT("HIGH")};
-        DrawText(FString::Printf(TEXT("0.5 /   %d x %d   /   Q  %s   /   V  %s   /   B  %d%%"),
+        DrawText(FString::Printf(TEXT("0.6 /   %d x %d   /   Q  %s   /   V  %s   /   B  %d%%"),
             Canvas->SizeX,Canvas->SizeY,Presets[Driver->QualityMode],Modes[Driver->AAIndex],Driver->RenderScale()),
             FLinearColor::White,35,Y-35);
     }

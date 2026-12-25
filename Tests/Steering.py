@@ -27,3 +27,27 @@ for deg in [0,45,90,120,180,270,360,408,-408]:
     old,new=(max(abs(dot(normal,diff(rotate(p,axis,radians(deg)),p))) for p in parts[99]) for axis in ([-1,0,0],normal))
     assert new<.00001
     print('%4d deg  max axial shift in cm  original %.4f  corrected %.4f'%(deg,old,new))
+
+# Positive rack rotation should move the upper rim towards the passenger.
+top=max(parts[99],key=lambda p:p[2])
+assert rotate(top,normal,radians(20))[1]>top[1]
+# The cluster sits ahead of the swept wheel, with the eye behind it.
+f.seek(12)
+pivot=struct.unpack('<18f',f.read(72))
+f.seek(24*edges,1)
+for _ in range(sections):
+    part,_,mat,_,_,n,k=struct.unpack('<7i16x',f.read(44))
+    if part==0 and mat==74:
+        panel=[struct.unpack('<3f32x',f.read(44)) for j in range(n)]
+        break
+    f.seek(n*44+k*4,1)
+else: raise AssertionError("Missing instrument panel")
+assert abs(pivot[16]+36.8)<.01
+# Project the complete rotational envelope on X using axial and radial components.
+def extent(p):
+    d=dot(p,normal)
+    r=sqrt(max(0,dot(p,p)-d*d))
+    return pivot[15]+d*normal[0]+r*abs(normal[2])
+gap=min(x for x,y,z in panel)-max(extent(p) for mesh in parts.values() for p in mesh)
+assert gap>1
+print('Lower bound on longitudinal clearance to instrument display, cm:',round(gap,2))

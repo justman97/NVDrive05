@@ -1,0 +1,75 @@
+Spawn 1   4s: 48.57 km/h
+Spawn 2   4s: 60.78 km/h
+Spawn 3   4s: 23.44 km/h
+Spawn 4   4s: 48.71 km/h
+Map, collision and mixed-axle surfaces OK
+Surface 0-60[s] | 40-0[m] | 60-0[m] | ABS off 60-0[m] | peak slip TCS on/off
+0    3.92    7.60    16.83    17.67    0.06/0.06
+1    4.12    9.81    21.83    24.55    0.09/0.15
+2    5.29    13.92    31.29    32.87    0.10/3.62
+3    8.78    17.20    38.58    41.51    0.11/4.82
+4    12.93    35.93    79.40    88.59    0.11/5.54
+Dry 0-100: 9.18 s, brake100 46.00 m, gear 4
+Snow scenario 0: peak sideslip 6.45 deg, at 4s 0.00 deg
+Snow scenario 1: peak sideslip 6.58 deg, at 4s 0.02 deg
+Snow scenario 2: peak sideslip 4.40 deg, at 4s 0.00 deg
+Steer, yaw, roll, FL,FR -0.08 -0.36 0.06 3387.74 8685.49
+Steer, yaw, roll, FL,FR 0.08 0.36 -0.06 8671.48 3245.91
+Joint peak at wheel 24.80 mm, body 6.48 mm
+60000 randomized ticks OK, standalone ms: 311.88
+0 surface 0 OK=1 x=134.24 m=11.77 sec=1.7
+0 surface 1 OK=1 x=-29.1658 m=15.2033 sec=2.21667
+0 surface 2 OK=1 x=-164.605 m=21.6603 sec=3.16667
+0 surface 3 OK=1 x=-464.751 m=26.815 sec=3.925
+0 surface 4 OK=1 x=-397.582 m=55.7194 sec=8.25833
+2 surface 0 OK=1 x=133.667 m=12.3434 sec=1.78333
+2 surface 1 OK=1 x=-31.0555 m=17.0976 sec=2.475
+2 surface 2 OK=1 x=-165.827 m=22.8831 sec=3.34167
+2 surface 3 OK=1 x=-466.84 m=28.9108 sec=4.225
+2 surface 4 OK=1 x=-403.779 m=61.9315 sec=9.05
+60-0 on 0 pitch 1.986 front fraction 0.808 metres 16.832
+60-0 on 1 pitch 1.527 front fraction 0.752 metres 21.830
+60-0 on 2 pitch 1.134 front fraction 0.726 metres 31.287
+60-0 on 3 pitch 1.212 front fraction 0.780 metres 38.583
+60-0 on 4 pitch 0.430 front fraction 0.606 metres 79.404
+road 2 aids 0 peak 4.405 end 0.000 counter peak 4.653 counter end 0.001
+road 2 aids 3 peak 6.716 end 0.000 counter peak 6.751 counter end 0.020
+road 2 aids 1 peak 6.453 end 0.000 counter peak 6.583 counter end 0.022
+road 2 aids 2 peak 6.453 end 0.000 counter peak 6.583 counter end 0.022
+road 4 aids 0 peak 4.090 end 0.023 counter peak 4.120 counter end 0.203
+road 4 aids 3 peak 19.581 end 19.581 counter peak 7.247 counter end 0.347
+road 4 aids 1 peak 22.369 end 22.369 counter peak 9.395 counter end 0.340
+road 4 aids 2 peak 22.369 end 22.369 counter peak 9.395 counter end 0.340
+handbrake 3 peak sideslip 37.072 spin 0.098
+handbrake 1 peak sideslip 32.636 spin 0.383
+handbrake 2 peak sideslip 32.636 spin 0.383
+1 second, 12 m/s, surface 0 total 0 tracks 0
+1 second, 12 m/s, surface 1 total 0 tracks 0
+1 second, 12 m/s, surface 4 total 0 tracks 0
+1 second, 12 m/s, surface 2 total 88 tracks 116
+1 second, 12 m/s, surface 3 total 480 tracks 116
+split, unloaded FL and dry FR, slide right 0 0 111 258
+5, preset 0, seconds in powder 8.91667, peak grains 200, peak drawn quads 643, outer cockpit frustum samples 2189, frames 272/660, final x -392.787
+5, preset 1, seconds in powder 8.91667, peak grains 420, peak drawn quads 1290, outer cockpit frustum samples 3900, frames 280/660, final x -392.787
+5, preset 2, seconds in powder 8.91667, peak grains 680, peak drawn quads 2023, outer cockpit frustum samples 6389, frames 294/660, final x -392.787
+15000 mixed snow steps, 5000 mesh passes OK
+All snow checks passed
+Synthetic frame intervals and 1200 steps with local edges OK, end -411.703 35.9869
+Road 201 mean roughness 0.732
+Road 202 mean roughness 0.366
+Road 203 mean roughness 0.751
+Road 204 mean roughness 0.825
+Road 205 mean roughness 0.289
+Textures 129 sound clips 20 map sections 651 references OK
+5448 edges 651 sections 1115258 triangles
+Audio and textures OK
+   0 deg  max axial shift in cm  original 0.0000  corrected 0.0000
+  45 deg  max axial shift in cm  original 6.1294  corrected 0.0000
+  90 deg  max axial shift in cm  original 11.0113  corrected 0.0000
+ 120 deg  max axial shift in cm  original 13.2396  corrected 0.0000
+ 180 deg  max axial shift in cm  original 14.9509  corrected 0.0000
+ 270 deg  max axial shift in cm  original 11.0683  corrected 0.0000
+ 360 deg  max axial shift in cm  original 0.0000  corrected 0.0000
+ 408 deg  max axial shift in cm  original 6.5022  corrected 0.0000
+-408 deg  max axial shift in cm  original 6.5445  corrected 0.0000
+Lower bound on longitudinal clearance to instrument display, cm: 10.51

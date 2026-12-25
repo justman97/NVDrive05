@@ -64,10 +64,11 @@ void ATankDriver::ApplyLight(){
     WinterSun->SetWorldRotation(FRotator(Dusk?-6.5:-17.,58.,0.));
     WinterSun->SetIntensity(Dusk?1.12f:4.08f);
     WinterSun->SetLightColor(Dusk?FLinearColor(.69f,.78f,1.f):FLinearColor(1.f,.853f,.709f));
-    SkyFill->SetIntensity(Dusk?1.35f:1.24f);
+    SkyFill->SetIntensity(Dusk?1.22f:1.12f);
     Haze->SetFogDensity(Dusk?.026f:.016f);
-    Haze->SetFogMaxOpacity(.66f);
-    Haze->SetStartDistance(Dusk?4000.f:7300.f);
+    Haze->SetFogHeightFalloff(.32f);
+    Haze->SetFogMaxOpacity(Dusk?.64f:.52f);
+    Haze->SetStartDistance(Dusk?5200.f:9700.f);
     Haze->SetFogInscatteringColor(Dusk?FLinearColor(.117f,.178f,.264f):FLinearColor(.48f,.58f,.70f));
     if(StreetBulbs)StreetBulbs->SetScalarParameterValue(TEXT("Glow"),Dusk?5.8f:1.3f);
     for(auto& Beam:LowBeams)Beam->SetVisibility(Dusk);
